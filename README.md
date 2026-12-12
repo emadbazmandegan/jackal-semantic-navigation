@@ -7,7 +7,7 @@
 
 **“Find my red backpack.”** A simulated Clearpath Jackal chooses a viewpoint, drives across a warehouse aisle and checks red objects in its camera feed. A knowledge graph links the verified sighting to a place the robot can look up later.
 
-In the first mission, the verifier dismissed a distant red object as a storage container. It accepted a closer view almost two minutes after the first frame. The replay shows the route, both decisions and the graph update that closed the search.
+In the first mission, the verifier described a distant red object as a storage container. Roughly 50 seconds later, it accepted a closer view as a backpack. The replay shows the route, both decisions and the graph update that closed the search.
 
 ![A1 replay showing the recorded path beside the changing camera view, a rejected red region and the backpack verification](docs/assets/mission.gif)
 

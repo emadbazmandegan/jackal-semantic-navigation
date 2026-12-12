@@ -65,7 +65,7 @@ function showTime(t) {
     }
     $("count").textContent = `${two(frame + 1)} / ${two(run.frames.length)}`;
     $("capture").textContent =
-      frame < 0 ? "Awaiting first frame" : `Captured at ${run.frames[frame].toFixed(2)} s`;
+      frame < 0 ? "Awaiting first frame" : `Captured at ${run.frames[frame].toFixed(3)} s`;
     $("next").disabled = frame === run.frames.length - 1;
     $("prev").disabled = frame <= 0;
     for (const [i, entry] of Array.from($("evidence").children).entries()) {
@@ -168,7 +168,7 @@ function loadRun(recording) {
       element(
         "strong",
         "good",
-        "Goal " + (i + 1) + " · (" + gx.toFixed(2) + ", " + gy.toFixed(2) + ") m",
+        "Goal " + (i + 1) + " · (" + gx.toFixed(3) + ", " + gy.toFixed(3) + ") m",
       ),
       element("span", "value", "Score " + plan.score.toFixed(3)),
     );
@@ -198,7 +198,7 @@ function loadRun(recording) {
     const head = element("span", "line");
     head.append(
       element("strong", c.status === "verified" ? "good" : "warning", words[c.status]),
-      element("span", "label", `Frame ${c.frame + 1} · ${c.end.toFixed(2)} s`),
+      element("span", "label", `Frame ${c.frame + 1} · ${c.end.toFixed(3)} s`),
     );
     body.append(head, element("span", "reason", c.reason));
     card.append(img, body);
@@ -236,7 +236,7 @@ for (const row of runs) {
     link.append(
       element("span", "", `${row.id} · ${words[c.status]}`),
       bar,
-      element("span", "value", `${c.latency.toFixed(2)} s`),
+      element("span", "value", `${c.latency.toFixed(3)} s`),
     );
     link.onclick = () => {
       loadRun(row);

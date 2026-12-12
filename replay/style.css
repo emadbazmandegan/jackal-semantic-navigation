@@ -427,7 +427,7 @@ ol {
 }
 .barrow {
   display: grid;
-  grid-template-columns: 155px 1fr 65px;
+  grid-template-columns: 155px 1fr 78px;
   gap: 13px;
   padding: 5px;
   width: 100%;
@@ -563,7 +563,7 @@ a {
     padding: 18px;
   }
   .barrow {
-    grid-template-columns: 100px 1fr 53px;
+    grid-template-columns: 100px 1fr 65px;
     gap: 6px;
     font-size: 10.5px;
   }
