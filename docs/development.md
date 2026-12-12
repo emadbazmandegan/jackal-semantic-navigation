@@ -55,6 +55,18 @@ The development API has no authentication and includes simulator control endpoin
 
 The [J100 configuration](../clearpath/robot.yaml), [launch package](../robot_ws/src/jackal_gazebo_sim/) and [experiment configurations](../experiments/object_find/) preserve the integration code. The launch scripts assume a dedicated Linux environment with ROS 2 Humble under `/opt/ros/humble`, Clearpath simulation and navigation packages, Gazebo, Nav2 and a built `robot_ws` overlay. The model-backed perception path additionally needs the optional `perception` dependencies, compatible compute and locally available model weights.
 
+Build the [transform relay](../robot_ws/src/kg_ros_adapter/) and [launch package](../robot_ws/src/jackal_gazebo_sim/) together on the ROS host after installing their dependencies. The warehouse, mapless and SLAM launch files all start the relay.
+
+```sh
+source /opt/ros/humble/setup.bash
+cd robot_ws
+colcon build --symlink-install --packages-up-to jackal_gazebo_sim
+source install/setup.bash
+ros2 pkg executables kg_ros_adapter
+```
+
+The package listing should include `kg_ros_adapter tf_relay`. The warehouse launcher uses the Clearpath robot spawn package. The separate [lab example](../configs/simulation.gazebo.yaml) requires a compatible external robot SDF. Set `JACKAL_LAB_MODEL` to its absolute path before using those example commands. Both lab launchers require the `model` argument. The warehouse recordings and offline viewer do not use that file.
+
 The provided robot configuration uses placeholder network addresses. Optional SLAM, RTAB-Map, Neo4j, speech services and external office-world resources require their own setup. The launchers and example experiment presets cover several modes, and their defaults differ from the archived [warehouse settings](../replay/settings.csv).
 
 - A fresh checkout uses in-memory adapters. `JACKAL_AGENT_PROFILE=gazebo` selects the ROS adapter.

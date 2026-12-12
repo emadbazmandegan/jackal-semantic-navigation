@@ -37,8 +37,18 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+          pytest --collect-only -q tests/test_replay.py
           for launcher in scripts/*.sh; do bash -n "$launcher"; done
           for script in replay/*.js tools/*.cjs; do node --check "$script"; done
+      - name: Verify the installed ROS transform relay
+        if: matrix.python == '3.12'
+        run: |
+          dest="$RUNNER_TEMP/relay"
+          python -m pip install --no-deps --target "$dest" ./robot_ws/src/kg_ros_adapter
+          test -x "$dest/bin/tf_relay"
+          test -f "$dest/kg_ros_adapter/tf_relay.py"
+          test -f "$dest/share/ament_index/resource_index/packages/kg_ros_adapter"
+          test -f "$dest/share/kg_ros_adapter/package.xml"
       - name: Test mission software and recorded evidence
         run: python -m pytest -q
       - name: Test browser playback logic

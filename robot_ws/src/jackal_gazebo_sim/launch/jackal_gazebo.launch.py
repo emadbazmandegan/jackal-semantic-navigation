@@ -9,15 +9,11 @@ def generate_launch_description():
     world_path = PathJoinSubstitution(
         [FindPackageShare("jackal_gazebo_sim"), "worlds", "jackal_lab.sdf"]
     )
-    model_path = PathJoinSubstitution(
-        [FindPackageShare("jackal_gazebo_sim"), "models", "jackal_kg_sim", "model.sdf"]
-    )
-
     return LaunchDescription(
         [
             DeclareLaunchArgument("use_gui", default_value="true"),
             DeclareLaunchArgument("world", default_value=world_path),
-            DeclareLaunchArgument("model", default_value=model_path),
+            DeclareLaunchArgument("model", description="Absolute path to the lab robot SDF file"),
             ExecuteProcess(
                 cmd=["ign", "gazebo", "-r", LaunchConfiguration("world")],
                 output="screen",

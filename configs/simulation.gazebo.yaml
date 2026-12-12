@@ -3,9 +3,10 @@ simulation:
   distro: humble
   gazebo_version: ignition_gazebo_6
   world: robot_ws/src/jackal_gazebo_sim/worlds/jackal_lab.sdf
-  model: robot_ws/src/jackal_gazebo_sim/models/jackal_kg_sim/model.sdf
-  launch_headless: ros2 launch jackal_gazebo_sim jackal_gazebo_headless.launch.py
-  launch_gui: ros2 launch jackal_gazebo_sim jackal_gazebo.launch.py
+  # Optional lab world only. Supply a compatible SDF with the model launch argument.
+  model: null
+  launch_headless: ros2 launch jackal_gazebo_sim jackal_gazebo_headless.launch.py model:="${JACKAL_LAB_MODEL:?Set JACKAL_LAB_MODEL to the absolute path of the robot SDF}"
+  launch_gui: ros2 launch jackal_gazebo_sim jackal_gazebo.launch.py model:="${JACKAL_LAB_MODEL:?Set JACKAL_LAB_MODEL to the absolute path of the robot SDF}"
 
 bridges:
   clock: /clock

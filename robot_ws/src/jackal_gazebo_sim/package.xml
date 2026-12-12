@@ -5,6 +5,12 @@
   <description>Gazebo Sim launch wrappers for the Jackal KG object-find agent.</description>
   <maintainer email="robot@example.com">Jackal KG Agent</maintainer>
   <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>kg_ros_adapter</exec_depend>
+  <exec_depend>clearpath_nav2_demos</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_image</exec_depend>
