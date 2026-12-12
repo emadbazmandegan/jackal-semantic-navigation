@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Jackal · Warehouse mission replay</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="missions.js"></script>
+    <script defer src="playback.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <img src="mark.svg" width="36" height="36" alt="" />
+        <b>JACKAL</b><span class="sub">Mission replay</span>
+        <span class="meta">GAZEBO &nbsp; / &nbsp; 21 MAY 2026</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>This offline replay needs JavaScript enabled in your browser.</noscript>
+      <section class="heading">
+        <div>
+          <div class="kicker">Warehouse &nbsp; / &nbsp; Clearpath J100</div>
+          <h1>Find the red backpack</h1>
+        </div>
+        <div class="runbox">
+          <div class="kicker">Select a recording</div>
+          <div id="runs" role="group" aria-label="Recording"></div>
+        </div>
+      </section>
+      <section class="viewer" aria-label="Mission player">
+        <div class="views">
+          <div class="view">
+            <div class="visual map">
+              <img src="maps/warehouse.svg" class="grid" alt="" />
+              <svg
+                id="plot"
+                viewBox="0 335 1006 728"
+                aria-label="Recorded trajectory on a reference warehouse map"
+                role="img"
+              >
+                <defs>
+                  <pattern
+                    id="cells"
+                    width="66.66667"
+                    height="66.66667"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M0 66.67V0H66.67"
+                      stroke="#85aabf"
+                      stroke-opacity=".18"
+                      stroke-width="1.2"
+                      fill="none"
+                    />
+                  </pattern>
+                  <linearGradient id="cone">
+                    <stop stop-color="#ffb266" stop-opacity=".6" />
+                    <stop offset="1" stop-color="#ffb266" stop-opacity=".02" />
+                  </linearGradient>
+                </defs>
+                <rect y="335" width="1006" height="728" fill="url(#cells)" />
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline
+                    id="planned"
+                    stroke="#b1d3df"
+                    stroke-width="4"
+                    stroke-dasharray="7 11"
+                    opacity=".65"
+                  />
+                  <polyline id="shadow" stroke="#0b1f2b" stroke-width="14" />
+                  <polyline id="traveled" stroke="#54e6be" stroke-width="7" />
+                </g>
+                <g id="origin">
+                  <circle r="11" fill="#0e2a34" stroke="#54e6be" stroke-width="6" />
+                  <text x="-13" y="-25" fill="#c4fbe9" font-size="22">START</text>
+                </g>
+                <g id="goals"></g>
+                <g id="robot">
+                  <path d="M0 0 112 -64Q145 0 112 64Z" fill="url(#cone)" />
+                  <circle
+                    r="31"
+                    stroke="#ffb266"
+                    stroke-opacity=".7"
+                    fill="#0c1926"
+                    fill-opacity=".8"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M24 0 -16 -16 -9 0 -16 16Z"
+                    stroke="#ffcf94"
+                    stroke-linejoin="round"
+                    stroke-width="3"
+                    fill="#ff9b42"
+                  />
+                </g>
+                <g fill="#e4eff5" font-size="20" transform="translate(45 1010)">
+                  <path d="M0 0v9h66.67v-9" stroke="#e4eff5" fill="none" stroke-width="3" />
+                  <text x="13" y="-9">2 m</text>
+                </g>
+              </svg>
+              <div class="hud"><span>01 &nbsp; Route</span><span id="coords"></span></div>
+            </div>
+            <div class="caption legend">
+              <span>Path</span><span>Remaining</span><span>Waypoint</span>
+            </div>
+          </div>
+          <div class="view">
+            <div class="visual camera">
+              <img id="photo" alt="" />
+              <svg viewBox="0 0 640 480" aria-hidden="true">
+                <rect id="bbox" fill="none" rx="4" stroke-width="3.5" stroke-dasharray="11 4" />
+              </svg>
+              <div class="hud"><span>02 &nbsp; RGB camera</span><span id="count"></span></div>
+              <div id="tag" hidden></div>
+            </div>
+            <div class="caption camera-caption">
+              <button id="prev" title="Previous frame (←)" aria-label="Previous frame">‹</button>
+              <span id="capture"></span>
+              <button id="next" title="Next frame (→)" aria-label="Next frame">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play" aria-label="Play replay">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="playicon" d="M6 3v18L21 12Z" /></svg
+            ><span id="playname">Replay</span>
+          </button>
+          <output id="time" for="scrub"></output>
+          <div class="track">
+            <input id="scrub" aria-label="Elapsed seconds" type="range" min="0" step="any" />
+          </div>
+          <span id="duration"></span>
+          <select id="speed" aria-label="Playback speed">
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="8" selected>8×</option>
+            <option value="16">16×</option>
+            <option value="32">32×</option>
+          </select>
+        </div>
+        <div class="data">
+          <div><span>Outcome</span><b id="result"></b></div>
+          <div><span>Total distance</span><b id="distance"></b></div>
+          <div><span>Mission time</span><b id="elapsed"></b></div>
+          <div><span>Verifier limit</span><b id="timeout"></b></div>
+        </div>
+      </section>
+      <p class="note">
+        Pose times between recorded events are estimated. Each camera frame stays on screen until
+        the next capture. The map is a reference grid.
+      </p>
+      <section class="details">
+        <div>
+          <div class="kicker">Camera evidence</div>
+          <h2>What did the robot see?</h2>
+          <p>
+            Select a decision to inspect its frame and bounding box. The text comes from the
+            recorded verifier or local filter.
+          </p>
+          <div id="evidence"></div>
+        </div>
+        <div>
+          <div class="kicker">Knowledge graph</div>
+          <h2>What did it remember?</h2>
+          <p id="memory"></p>
+          <ol id="events"></ol>
+        </div>
+      </section>
+      <section class="compare planner">
+        <div class="kicker">Waypoint selection</div>
+        <h2>Why this waypoint?</h2>
+        <p>
+          These are the weighted terms for each selected goal. The planner sampled a limited area of
+          the warehouse. Select a row to jump to dispatch.
+        </p>
+        <div id="plans"></div>
+      </section>
+      <section class="compare">
+        <div class="kicker">Across recordings</div>
+        <h2>How long did verification take?</h2>
+        <p>
+          Each bar shows one verifier call. The dashed line marks the 30 s deadline used in B1.
+          Select any bar to see the candidate.
+        </p>
+        <div id="bars"></div>
+        <p>
+          All three accepted checks took over 49 s. In B1, two calls timed out and a third found the
+          verifier busy. The token budget, lock wait and route also changed, so the deadline alone
+          cannot explain the outcome.
+        </p>
+      </section>
+      <footer>
+        <span>Jackal &nbsp; / &nbsp; Archived simulation</span>
+        <a href="summary.csv" download>Run summary ↗</a>
+        <a href="maps/LICENSE">Map license ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+profile: hybrid_gemma_e2b
+engines:
+  yolo:
+    enabled: true
+  color_blob:
+    enabled: true
+    min_area_ratio: 0.0015
+    crop_padding: 0.20
+    min_padding_px: 24
+  siglip:
+    enabled: true
+  clip:
+    enabled: false
+  gemma4:
+    enabled: true
+    model: gemma-4-E2B
+    hf_model_id: google/gemma-4-E2B-it
+    torch_dtype: bfloat16
+    quantization: none
+    max_new_tokens: 96
+    max_candidates_per_scan: 1
+confirmation:
+  require_vlm_verification: true
+  min_detector_score: 0.35
+  min_embedding_score: 0.25
+  min_vlm_confidence: 0.75
+  min_fused_confidence: 0.80

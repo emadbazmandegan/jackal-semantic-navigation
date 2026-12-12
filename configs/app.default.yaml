@@ -1,0 +1,46 @@
+robot:
+  id: jackal_01
+  ros_namespace: ""
+  map_frame: map
+  odom_frame: odom
+  base_frame: base_link
+  cmd_vel_topic: /cmd_vel
+  scan_topic: /scan
+  rgb_topic: /camera/color/image_raw
+  depth_topic: /camera/depth/image_rect_raw
+  camera_info_topic: /camera/color/camera_info
+
+web:
+  host: 127.0.0.1
+  port: 8080
+  require_login: false
+  local_network_only: true
+
+mission:
+  supported_intents:
+    - find_object
+  low_confidence_confirmation: true
+  max_duration_s: 900
+
+navigation:
+  use_nav2: true
+  exploration_mode: frontier
+  active_scan_enabled: true
+
+kg:
+  provider: memory
+  neo4j_uri: bolt://neo4j:7687
+  database: neo4j
+
+asr:
+  provider: parakeet
+  simulation_transcript: find my red backpack
+
+tts:
+  provider: piper
+  fallback: wav_tone
+  voice: en_US
+
+perception:
+  profile: hybrid_fast
+  target_confirmation_threshold: 0.80

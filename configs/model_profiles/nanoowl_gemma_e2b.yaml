@@ -1,0 +1,46 @@
+profile: nanoowl_gemma_e2b
+engines:
+  nanoowl:
+    enabled: true
+    model: google/owlvit-base-patch32
+    device: cuda
+    image_encoder_engine: models/nanoowl/owlvit-base-patch32.fp16.engine
+    min_confidence: 0.03
+    max_candidates: 8
+    query_color_check_enabled: true
+    query_color_min_area_ratio: 0.01
+    build_engine_if_missing: false
+    fp16_mode: true
+    onnx_opset: 17
+  yolo:
+    enabled: false
+  color_blob:
+    enabled: false
+    allow_color_query_full_frame_fallback: false
+  siglip:
+    enabled: true
+    model: google/siglip-base-patch16-224
+  clip:
+    enabled: false
+  gemma4:
+    enabled: true
+    model: gemma-4-E2B
+    hf_model_id: google/gemma-4-E2B-it
+    torch_dtype: bfloat16
+    quantization: null
+    max_new_tokens: 96
+    max_candidates_per_scan: 3
+tracking:
+  enabled: true
+  iou_threshold: 0.25
+  max_age_frames: 12
+  min_hits: 2
+  smoothing_alpha: 0.55
+  require_confirmed_tracks: true
+confirmation:
+  require_vlm_verification: true
+  min_detector_score: 0.03
+  min_embedding_score: 0.18
+  min_vlm_confidence: 0.75
+  min_fused_confidence: 0.20
+  allow_full_frame_vlm: false

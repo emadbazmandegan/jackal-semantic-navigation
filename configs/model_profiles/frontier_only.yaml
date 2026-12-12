@@ -1,0 +1,13 @@
+profile: frontier_only
+engines:
+  yolo:
+    enabled: false
+  siglip:
+    enabled: false
+  clip:
+    enabled: false
+  gemma4:
+    enabled: false
+confirmation:
+  require_vlm_verification: false
+  min_fused_confidence: 1.01

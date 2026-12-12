@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.jpg binary
+*.pgm binary
+*.png binary
+*.gif binary
+replay/missions.js linguist-generated=true
+replay/maps/warehouse.svg linguist-generated=true
+docs/assets/*.svg linguist-documentation=true

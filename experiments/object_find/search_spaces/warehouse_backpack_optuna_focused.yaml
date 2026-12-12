@@ -1,0 +1,230 @@
+fixed_env:
+  JACKAL_SIM_WORLD_PROFILE: clearpath_warehouse
+  JACKAL_MAPLESS_PLANNING: 0
+  JACKAL_MAP_SOURCE: prebuilt_map
+  JACKAL_MAP_TOPIC: /j100_kg/map
+  JACKAL_MAP_FRAME: map
+  JACKAL_ODOM_FRAME: odom
+  JACKAL_BASE_FRAME: base_link
+  JACKAL_PUBLISH_MAP_TO_ODOM: 1
+  JACKAL_USE_NAV2: 1
+  JACKAL_NAV2_ACTION: /j100_kg/navigate_to_pose
+  JACKAL_ALLOW_SCENARIO_TRUTH_FRONTIERS: 0
+  JACKAL_REQUIRE_LIVE_MAP_FRONTIERS: 0
+  JACKAL_REQUIRE_GEOMETRIC_FRONTIER_EVIDENCE: 1
+  JACKAL_NAV2_PATH_ESTIMATION_ENABLED: 1
+  JACKAL_NAV2_PATH_ESTIMATION_LIMIT: 50
+  JACKAL_NAV2_PATH_ESTIMATION_TIMEOUT_S: 3.0
+  JACKAL_COMPUTE_PATH_FAILURE_MARKS_UNREACHABLE: 0
+  JACKAL_EXPERIMENT_RESTART_GAZEBO_ON_RESET: 1
+  JACKAL_EXPERIMENT_RESTART_NAVIGATION_ON_RESET: 1
+  JACKAL_EXPERIMENT_RESTART_NAVIGATION_ON_NOT_READY: 1
+  JACKAL_EXPERIMENT_CLEAR_EVENTS_AFTER_RESET: 1
+  JACKAL_EXPERIMENT_REAPPLY_INITIALPOSE_AFTER_READY: 1
+  JACKAL_EXPERIMENT_REQUIRE_BASE_MOTION_READY: 0
+  JACKAL_NAV2_READY_REQUIRE_CAMERA: 0
+  JACKAL_NAV2_READY_IGNORE_TIME_JUMPS: 1
+  JACKAL_NAV2_READY_TIME_STABLE_S: 0.5
+  JACKAL_NAV2_READY_STABLE_SAMPLES: 2
+  JACKAL_CLOCK_STARTUP_CHECK_ENABLED: 0
+  JACKAL_CLOCK_WATCHDOG_ENABLED: 0
+  FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+
+parameters:
+  # Hygiene overrides: Gazebo/sensors must come up before scene reset; Nav2 is
+  # restarted and checked strictly after the randomized object/robot placement.
+  - name: JACKAL_EXPERIMENT_STARTUP_REQUIRES_NAV2
+    choices: [0]
+  - name: JACKAL_EXPERIMENT_STARTUP_STREAM_TIMEOUT_S
+    choices: [45]
+  - name: JACKAL_EXPERIMENT_STARTUP_REQUIRE_CAMERA
+    choices: [1]
+  - name: JACKAL_EXPERIMENT_STARTUP_REQUIRE_SCAN
+    choices: [1]
+  - name: JACKAL_EXPERIMENT_READY_TIMEOUT_S
+    choices: [150]
+  - name: JACKAL_NAV2_READY_ACTION_WAIT_S
+    choices: [60]
+  - name: JACKAL_EXPERIMENT_GAZEBO_RESTART_SETTLE_S
+    choices: [45]
+  - name: JACKAL_EXPERIMENT_NAV_RESTART_SETTLE_S
+    choices: [24]
+
+  # Focused region from the best honest 2/3 trials in
+  # optuna_full_yolo_gemma_20260528_205227: trial_002 and trial_007.
+  - name: JACKAL_INFO_GAIN_WEIGHT
+    type: float
+    low: 1.7
+    high: 2.8
+  - name: JACKAL_TARGET_PRIOR_WEIGHT
+    type: float
+    low: 0.3
+    high: 1.6
+  - name: JACKAL_KG_RELEVANCE_WEIGHT
+    type: float
+    low: 0.7
+    high: 1.8
+  - name: JACKAL_SEMANTIC_NOVELTY_WEIGHT
+    type: float
+    low: 0.0
+    high: 0.8
+  - name: JACKAL_VIEWPOINT_QUALITY_WEIGHT
+    type: float
+    low: 0.25
+    high: 1.0
+  - name: JACKAL_TRAVEL_COST_WEIGHT
+    type: float
+    low: 0.0
+    high: 0.55
+  - name: JACKAL_REVISIT_PENALTY_WEIGHT
+    type: float
+    low: 1.2
+    high: 3.8
+  - name: JACKAL_RISK_WEIGHT
+    type: float
+    low: 0.45
+    high: 1.35
+  - name: JACKAL_REQUIRE_NAV2_REACHABLE_FRONTIERS
+    choices: [1]
+  - name: JACKAL_SKIP_NAV2_UNREACHABLE_FRONTIERS
+    choices: [1]
+  # Full-map coverage is required for an honest benchmark. The stack default
+  # was narrowed to the northwest target aisle for probes, which made failures
+  # brittle and leaked scenario knowledge into planning.
+  - name: JACKAL_COVERAGE_MIN_X_M
+    choices: [-11]
+  - name: JACKAL_COVERAGE_MAX_X_M
+    choices: [18]
+  - name: JACKAL_COVERAGE_MIN_Y_M
+    choices: [-7]
+  - name: JACKAL_COVERAGE_MAX_Y_M
+    choices: [14]
+  - name: JACKAL_COVERAGE_SWEEP_QUEUE_ENABLED
+    choices: [0]
+  - name: JACKAL_COVERAGE_MAX_DISTANCE_M
+    type: int
+    low: 12
+    high: 24
+  - name: JACKAL_COVERAGE_IDEAL_DISTANCE_M
+    type: float
+    low: 3.0
+    high: 7.5
+  - name: JACKAL_COVERAGE_CLEARANCE_M
+    type: float
+    low: 0.55
+    high: 1.0
+  - name: JACKAL_WAREHOUSE_ROUTE_WAYPOINTS_PRIORITY
+    choices: [1]
+  - name: JACKAL_WAREHOUSE_ROUTE_MAX_DISTANCE_M
+    type: int
+    low: 7
+    high: 13
+  - name: JACKAL_VLM_PLANNING_ENABLED
+    choices: [0]
+  - name: JACKAL_VLM_PLANNING_MAX_FRONTIERS
+    type: int
+    low: 3
+    high: 6
+  - name: JACKAL_VLM_PLANNER_MIN_INTERVAL_S
+    type: int
+    low: 25
+    high: 75
+  - name: JACKAL_TARGET_SCAN_DEGREES
+    choices: [60, 90, 120]
+  - name: JACKAL_ACTIVE_SCAN_DEGREES
+    choices: [180, 270]
+  - name: JACKAL_MISSION_MAX_FRONTIERS
+    type: int
+    low: 24
+    high: 80
+  - name: JACKAL_COVERAGE_SWEEP_RANK_WINDOW
+    type: int
+    low: 8
+    high: 36
+  - name: JACKAL_COVERAGE_SWEEP_REGION_LIMIT
+    type: int
+    low: 6
+    high: 28
+  - name: JACKAL_COVERAGE_VISITED_RADIUS_M
+    type: float
+    low: 1.2
+    high: 2.4
+  - name: JACKAL_FRONTIER_PROGRESS_RETRY_LIMIT
+    choices: [0, 1, 2]
+  - name: JACKAL_NAV2_GOAL_TIMEOUT_S
+    type: int
+    low: 50
+    high: 125
+  - name: JACKAL_FRONTIER_NAVIGATION_TIMEOUT_S
+    type: int
+    low: 35
+    high: 90
+  - name: JACKAL_NAV2_NEAR_GOAL_TOLERANCE_M
+    type: float
+    low: 0.4
+    high: 0.8
+  - name: JACKAL_NAV_RECOVERY_ATTEMPTS
+    type: int
+    low: 3
+    high: 5
+  - name: JACKAL_FRONTIER_REACHED_TOLERANCE_M
+    type: float
+    low: 1.2
+    high: 1.7
+  - name: JACKAL_MAX_DISTANCE_FROM_START_M
+    type: int
+    low: 30
+    high: 42
+  - name: JACKAL_NAV2_STUCK_TIMEOUT_S
+    type: int
+    low: 12
+    high: 22
+  - name: JACKAL_MAX_CANDIDATES_PER_SCAN
+    type: int
+    low: 2
+    high: 4
+  - name: JACKAL_NAVIGATION_PERCEPTION_INTERVAL_S
+    type: float
+    low: 1.5
+    high: 4.0
+  - name: JACKAL_COLOR_BLOB_MIN_AREA_RATIO
+    type: float
+    low: 0.00008
+    high: 0.00055
+    round: 6
+  - name: JACKAL_COLOR_BLOB_CROP_PADDING
+    type: float
+    low: 0.2
+    high: 0.55
+  - name: JACKAL_FAST_ACCEPT_LOCAL_CANDIDATES
+    type: bool
+  - name: JACKAL_FAST_ACCEPT_COLOR_BLOB_CANDIDATES
+    type: bool
+  - name: JACKAL_FAST_ACCEPT_MIN_CONFIDENCE
+    type: float
+    low: 0.55
+    high: 0.8
+  - name: JACKAL_ACCEPT_HIGH_CONFIDENCE_ON_VLM_TIMEOUT
+    type: bool
+  - name: JACKAL_VLM_TIMEOUT_ACCEPT_COLOR_BLOB
+    type: bool
+  - name: JACKAL_VLM_VERIFY_MIN_CANDIDATE_CONFIDENCE
+    type: float
+    low: 0.45
+    high: 0.65
+  - name: JACKAL_VLM_VERIFY_TIMEOUT_S
+    type: int
+    low: 12
+    high: 40
+  - name: JACKAL_SEMANTIC_MAP_INTERVAL_S
+    type: int
+    low: 35
+    high: 90
+  - name: JACKAL_SEMANTIC_MAP_MIN_DISTANCE_M
+    type: float
+    low: 1.0
+    high: 2.0
+  - name: JACKAL_SEMANTIC_MAP_MIN_YAW_DELTA_RAD
+    type: float
+    low: 0.8
+    high: 1.5

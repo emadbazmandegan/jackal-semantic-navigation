@@ -1,0 +1,17 @@
+simulation:
+  provider: gazebo_sim
+  distro: humble
+  gazebo_version: ignition_gazebo_6
+  world: robot_ws/src/jackal_gazebo_sim/worlds/jackal_lab.sdf
+  model: robot_ws/src/jackal_gazebo_sim/models/jackal_kg_sim/model.sdf
+  launch_headless: ros2 launch jackal_gazebo_sim jackal_gazebo_headless.launch.py
+  launch_gui: ros2 launch jackal_gazebo_sim jackal_gazebo.launch.py
+
+bridges:
+  clock: /clock
+  cmd_vel: /cmd_vel
+  odom: /odom
+  tf: /tf
+  scan: /scan
+  rgb: /camera/color/image_raw
+  camera_info: /camera/color/camera_info

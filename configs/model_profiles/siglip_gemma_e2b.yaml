@@ -1,0 +1,20 @@
+profile: siglip_gemma_e2b
+engines:
+  yolo:
+    enabled: false
+  siglip:
+    enabled: true
+  clip:
+    enabled: false
+  gemma4:
+    enabled: true
+    model: gemma-4-E2B
+    hf_model_id: google/gemma-4-E2B-it
+    torch_dtype: bfloat16
+    quantization: none
+    max_candidates_per_scan: 3
+confirmation:
+  require_vlm_verification: true
+  min_embedding_score: 0.25
+  min_vlm_confidence: 0.75
+  min_fused_confidence: 0.80

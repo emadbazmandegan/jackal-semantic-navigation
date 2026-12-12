@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="462" viewBox="0 0 1120 462" role="img">
+  <title>Jackal mission and evidence flow</title>
+  <desc>The mission manager sends a target to the frontier planner. Nav2 drives to a selected waypoint. The camera proposes regions, Gemma verifies the evidence, and the graph records the outcome. The manager can continue searching or return a last seen place.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#488b88"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#102a39}
+      .head {font-size:23px;font-weight:bold}
+      .body {font-size:18px;fill:#415f6b}
+      .tag {font-size:15px;fill:#087467;letter-spacing:2px;font-weight:bold}
+      .link {stroke:#488b88;fill:none;stroke-width:2.6;marker-end:url(#arrow)}
+      .panel {fill:#fff;stroke:#cbdcdf;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1120" height="462" rx="16" fill="#edf4f4"/>
+  <text x="36" y="43" class="tag">01   /   CHOOSE A VIEWPOINT</text>
+  <text x="1084" y="43" text-anchor="end" class="body">“Find the red backpack”</text>
+  <rect x="36" y="63" width="308" height="110" rx="13" fill="#112b39"/>
+  <text x="58" y="103" class="head" style="fill:#fff">Mission manager</text>
+  <text x="58" y="139" class="body" style="fill:#9fe6d8">Parse target · track state</text>
+  <path class="link" d="M344 118H402"/>
+  <rect x="406" y="63" width="308" height="110" rx="13" class="panel"/>
+  <text x="428" y="103" class="head">Frontier planner</text>
+  <text x="428" y="139" class="body">Rank reachable viewpoints</text>
+  <path class="link" d="M714 118H772"/>
+  <rect x="776" y="63" width="308" height="110" rx="13" class="panel"/>
+  <text x="798" y="103" class="head">Nav2 + Gazebo</text>
+  <text x="798" y="139" class="body">Drive to a map waypoint</text>
+  <path class="link" d="M930 173V256"/>
+  <text x="948" y="224" class="body">RGB frame</text>
+  <text x="36" y="230" class="tag">02   /   CHECK THE EVIDENCE</text>
+  <rect x="776" y="260" width="308" height="110" rx="13" class="panel"/>
+  <text x="798" y="300" class="head">Candidate generation</text>
+  <text x="798" y="336" class="body">Locate red image regions</text>
+  <path class="link" d="M776 315H718"/>
+  <rect x="406" y="260" width="308" height="110" rx="13" class="panel"/>
+  <text x="428" y="300" class="head">Local filter + Gemma</text>
+  <text x="428" y="336" class="body">Gate and verify candidates</text>
+  <path class="link" d="M406 315H348"/>
+  <rect x="36" y="260" width="308" height="110" rx="13" fill="#d8f3eb" stroke="#81cbbb" stroke-width="1.5"/>
+  <text x="58" y="300" class="head">Knowledge graph</text>
+  <text x="58" y="336" class="body">Record evidence and place</text>
+  <path class="link" d="M36 315H17V118H32"/>
+  <path d="M190 370V412H236" class="link"/>
+  <text class="head" x="254" y="419">Return a last seen place or continue searching</text>
+</svg>

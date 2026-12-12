@@ -1,0 +1,11 @@
+profile: no_vlm_debug
+engines:
+  yolo:
+    enabled: true
+  siglip:
+    enabled: true
+  gemma4:
+    enabled: false
+confirmation:
+  require_vlm_verification: false
+  min_fused_confidence: 0.90

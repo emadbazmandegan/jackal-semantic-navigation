@@ -1,0 +1,13 @@
+object_priors:
+  backpack:
+    likely_places: [office, lab, hallway, entry]
+    likely_relations: [near chair, on floor, near desk]
+  mug:
+    likely_places: [kitchen, office, lab]
+    likely_relations: [on table, on desk]
+  cup:
+    likely_places: [kitchen, office, lab]
+    likely_relations: [on table, on desk]
+  fire extinguisher:
+    likely_places: [hallway, door, wall]
+    likely_relations: [mounted on wall, near exit, near door]

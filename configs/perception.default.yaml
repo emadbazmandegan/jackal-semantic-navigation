@@ -1,0 +1,38 @@
+engines:
+  yolo:
+    enabled: true
+    model: auto_current_nano_or_small
+    device: cuda
+    min_confidence: 0.35
+    max_fps: 10
+
+  siglip:
+    enabled: true
+    model: google_siglip_base_or_large
+    device: cuda
+    crop_scoring: true
+    max_fps: 3
+
+  clip:
+    enabled: false
+    model: openclip_vit_b_32
+    device: cuda
+
+  gemma4:
+    enabled: true
+    model: gemma-4-E2B
+    hf_model_id: google/gemma-4-E2B-it
+    device: cuda
+    torch_dtype: bfloat16
+    quantization: null
+    max_candidates_per_scan: 3
+    timeout_s: 5.0
+    max_new_tokens: 192
+
+confirmation:
+  require_vlm_verification: true
+  min_detector_score: 0.35
+  min_embedding_score: 0.25
+  min_vlm_confidence: 0.75
+  min_fused_confidence: 0.80
+  require_depth_position: false

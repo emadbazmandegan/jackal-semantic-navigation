@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350">
+<title>Mission time with verification intervals in seconds</title>
+<rect width="1080" height="350" rx="16" fill="#f1f6f7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152f40">
+<text x="32.00" y="40" font-size="24" fill="#152f40" text-anchor="start">Elapsed mission time</text>
+<rect x="426.00" y="25" width="16.00" height="16" rx="3" fill="#c4d6df"/>
+<text x="450.00" y="40" font-size="17" fill="#152f40" text-anchor="start">Other time</text>
+<rect x="570.00" y="25" width="16.00" height="16" rx="3" fill="#526f88"/>
+<text x="594.00" y="40" font-size="17" fill="#152f40" text-anchor="start">Rejected</text>
+<rect x="701.00" y="25" width="16.00" height="16" rx="3" fill="#11846e"/>
+<text x="725.00" y="40" font-size="17" fill="#152f40" text-anchor="start">Verified</text>
+<rect x="820.00" y="25" width="16.00" height="16" rx="3" fill="#d47436"/>
+<text x="844.00" y="40" font-size="17" fill="#152f40" text-anchor="start">Timeout</text>
+<rect x="942.00" y="25" width="16.00" height="16" rx="3" fill="#a44924"/>
+<text x="966.00" y="40" font-size="17" fill="#152f40" text-anchor="start">Busy</text>
+<path d="M100.0 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="100.00" y="80" font-size="16" fill="#486372" text-anchor="middle">0 s</text>
+<path d="M236.5 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="236.50" y="80" font-size="16" fill="#486372" text-anchor="middle">30 s</text>
+<path d="M373.0 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="373.00" y="80" font-size="16" fill="#486372" text-anchor="middle">60 s</text>
+<path d="M509.5 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="509.50" y="80" font-size="16" fill="#486372" text-anchor="middle">90 s</text>
+<path d="M646.0 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="646.00" y="80" font-size="16" fill="#486372" text-anchor="middle">120 s</text>
+<path d="M782.5 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="782.50" y="80" font-size="16" fill="#486372" text-anchor="middle">150 s</text>
+<path d="M919.0 93V310" stroke="#cad8db" stroke-dasharray="4 5"/>
+<text x="919.00" y="80" font-size="16" fill="#486372" text-anchor="middle">180 s</text>
+<text x="32.00" y="127" font-size="20" fill="#152f40" text-anchor="start">A1</text>
+<rect x="100.00" y="104" width="705.57" height="32" rx="3" fill="#c4d6df"/>
+<text x="817.57" y="126" font-size="17" fill="#152f40" text-anchor="start">155.1 s</text>
+<rect x="288.66" y="104" width="277.11" height="32" rx="3" fill="#526f88"/>
+<text x="427.21" y="126" font-size="17" fill="white" text-anchor="middle">60.9 s</text>
+<rect x="566.22" y="104" width="226.75" height="32" rx="3" fill="#11846e"/>
+<text x="679.60" y="126" font-size="17" fill="white" text-anchor="middle">49.8 s</text>
+<text x="32.00" y="181" font-size="20" fill="#152f40" text-anchor="start">A2</text>
+<rect x="100.00" y="158" width="528.31" height="32" rx="3" fill="#c4d6df"/>
+<text x="640.31" y="180" font-size="17" fill="#152f40" text-anchor="start">116.1 s</text>
+<rect x="351.38" y="158" width="263.24" height="32" rx="3" fill="#11846e"/>
+<text x="483.00" y="180" font-size="17" fill="white" text-anchor="middle">57.9 s</text>
+<text x="32.00" y="235" font-size="20" fill="#152f40" text-anchor="start">A3</text>
+<rect x="100.00" y="212" width="835.21" height="32" rx="3" fill="#c4d6df"/>
+<text x="947.21" y="234" font-size="17" fill="#152f40" text-anchor="start">183.6 s</text>
+<rect x="297.32" y="212" width="266.40" height="32" rx="3" fill="#526f88"/>
+<text x="430.51" y="234" font-size="17" fill="white" text-anchor="middle">58.5 s</text>
+<rect x="661.27" y="212" width="260.92" height="32" rx="3" fill="#11846e"/>
+<text x="791.73" y="234" font-size="17" fill="white" text-anchor="middle">57.3 s</text>
+<text x="32.00" y="289" font-size="20" fill="#152f40" text-anchor="start">B1</text>
+<rect x="100.00" y="266" width="635.06" height="32" rx="3" fill="#c4d6df"/>
+<text x="747.06" y="288" font-size="17" fill="#152f40" text-anchor="start">139.6 s</text>
+<rect x="275.84" y="266" width="136.56" height="32" rx="3" fill="#d47436"/>
+<text x="344.12" y="288" font-size="17" fill="white" text-anchor="middle">30.0 s</text>
+<rect x="414.14" y="266" width="3.00" height="32" rx="3" fill="#a44924"/>
+<rect x="512.46" y="266" width="136.57" height="32" rx="3" fill="#d47436"/>
+<text x="580.75" y="288" font-size="17" fill="white" text-anchor="middle">30.0 s</text>
+<text x="32.00" y="333" font-size="16" fill="#486372" text-anchor="start">Intervals can overlap navigation. The 0.20 s busy response is widened for visibility.</text>
+</g></svg>

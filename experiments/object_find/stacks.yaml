@@ -1,0 +1,181 @@
+stacks:
+  - id: simulation_oracle
+    label: Deterministic simulation oracle
+    perception_mode: simulation
+    model_profile: no_vlm_debug
+    kg_aware: true
+
+  - id: frontier_only
+    label: Frontier exploration only
+    perception_mode: local
+    model_profile: frontier_only
+    kg_aware: false
+
+  - id: frontier_slam
+    label: SLAM occupancy-grid frontier exploration
+    perception_mode: local
+    model_profile: frontier_only
+    kg_aware: false
+    env:
+      JACKAL_MAPLESS_PLANNING: 0
+      JACKAL_MAP_SOURCE: slam_toolbox
+      JACKAL_MAP_TOPIC: /j100_kg/map
+      JACKAL_MAP_FRAME: map
+      JACKAL_ODOM_FRAME: odom
+      JACKAL_PUBLISH_MAP_TO_ODOM: 0
+      JACKAL_REQUIRE_LIVE_MAP_FRONTIERS: 1
+      JACKAL_REQUIRE_GEOMETRIC_FRONTIER_EVIDENCE: 1
+      JACKAL_USE_NAV2: 1
+
+  - id: yolo_only
+    label: YOLO only
+    perception_mode: local
+    model_profile: yolo_only
+    kg_aware: false
+
+  - id: color_blob_sanity
+    label: Color blob Gazebo sanity baseline
+    perception_mode: local
+    model_profile: color_blob_sanity
+    kg_aware: false
+
+  - id: vlm_only_e2b
+    label: Gemma E2B only
+    perception_mode: local
+    model_profile: vlm_only_e2b
+    kg_aware: false
+
+  - id: vlm_only_e4b
+    label: Gemma E4B only
+    perception_mode: local
+    model_profile: vlm_only_e4b
+    kg_aware: false
+
+  - id: yolo_gemma_e2b
+    label: YOLO + Gemma E2B
+    perception_mode: local
+    model_profile: yolo_gemma_e2b
+    kg_aware: false
+
+  - id: yolo_gemma_e2b_kg
+    label: YOLO + Gemma E2B + KG planning
+    perception_mode: local
+    model_profile: yolo_gemma_e2b
+    kg_aware: true
+    env:
+      JACKAL_VLM_PLANNING_ENABLED: 1
+
+  - id: yolo_gemma_e2b_kg_slam
+    label: YOLO + Gemma E2B + KG planning + SLAM frontiers
+    perception_mode: local
+    model_profile: yolo_gemma_e2b
+    kg_aware: true
+    env:
+      JACKAL_VLM_PLANNING_ENABLED: 0
+      JACKAL_MAPLESS_PLANNING: 0
+      JACKAL_MAP_SOURCE: slam_toolbox
+      JACKAL_MAP_TOPIC: /j100_kg/map
+      JACKAL_MAP_FRAME: map
+      JACKAL_ODOM_FRAME: odom
+      JACKAL_PUBLISH_MAP_TO_ODOM: 0
+      JACKAL_REQUIRE_LIVE_MAP_FRONTIERS: 1
+      JACKAL_REQUIRE_GEOMETRIC_FRONTIER_EVIDENCE: 1
+      JACKAL_USE_NAV2: 1
+      JACKAL_NAV2_PATH_ESTIMATION_ENABLED: 0
+      JACKAL_REQUIRE_NAV2_REACHABLE_FRONTIERS: 0
+      JACKAL_SKIP_NAV2_UNREACHABLE_FRONTIERS: 0
+      JACKAL_MAP_FILE_COVERAGE_ENABLED: 1
+      JACKAL_MAP_FILE_COMBINE_LIDAR_FRONTIERS: 0
+      JACKAL_COVERAGE_DEDUP_REGIONS: 1
+      JACKAL_COVERAGE_REGION_SIZE_M: 6.0
+      JACKAL_COVERAGE_SWEEP_ORIGIN: northwest
+      JACKAL_COVERAGE_SWEEP_QUEUE_ENABLED: 1
+      JACKAL_COVERAGE_SWEEP_RANK_WINDOW: 2
+      JACKAL_COVERAGE_SWEEP_REGION_LIMIT: 3
+      JACKAL_COVERAGE_SWEEP_WEIGHT: 3.0
+      JACKAL_COVERAGE_PREFER_FAR: 0
+      JACKAL_COVERAGE_IDEAL_DISTANCE_M: 4.0
+      JACKAL_COVERAGE_MAX_DISTANCE_M: 22
+      JACKAL_COVERAGE_MIN_DISTANCE_M: 1.2
+      JACKAL_COVERAGE_VISITED_RADIUS_M: 2.8
+      JACKAL_MAX_COVERAGE_WAYPOINTS: 160
+      JACKAL_MAPLESS_COMBINED_MAX_FRONTIERS: 180
+      JACKAL_MISSION_MAX_FRONTIERS: 45
+      JACKAL_RUNTIME_FRONTIER_STATUS_TTL_S: 0
+      JACKAL_TOPOLOGY_NOVELTY_WEIGHT: 2.0
+      JACKAL_MAX_MISSION_DURATION_S: 300
+      JACKAL_FRONTIER_NAVIGATION_TIMEOUT_S: 36
+      JACKAL_NAV2_GOAL_TIMEOUT_S: 36
+      JACKAL_FRONTIER_REACHED_TOLERANCE_M: 1.8
+      JACKAL_MAP_WAYPOINT_SCAN_DEGREES: 90
+      JACKAL_POSE_OVERRIDE_HOLD_S: 3
+      JACKAL_INTERNAL_MAP_ODOM_OVERRIDE: 1
+      JACKAL_MAP_FILE_LOCAL_CONTROL_ENABLED: 1
+      JACKAL_MAP_FILE_LOCAL_CONTROL_MAX_M: 8.0
+      JACKAL_MAX_LINEAR_VELOCITY_MPS: 1.0
+      JACKAL_MAX_ANGULAR_VELOCITY_RADPS: 1.4
+      JACKAL_LOCAL_CONTROL_STUCK_TIMEOUT_S: 12
+      JACKAL_VLM_SCENE_PRIORITY: 0
+      JACKAL_VLM_PRELOAD_BLOCK: 0
+      JACKAL_VLM_REQUIRE_INITIAL_SCENE_IR: 0
+      JACKAL_VLM_SCENE_LOCK_WAIT_S: 0.1
+      JACKAL_VLM_SCENE_MAX_NEW_TOKENS: 48
+      JACKAL_VLM_PLANNER_MAX_NEW_TOKENS: 32
+      JACKAL_VLM_VERIFY_MAX_NEW_TOKENS: 32
+      JACKAL_VLM_PLANNING_SYNC: 0
+      JACKAL_VLM_PLANNING_MAX_CALLS_PER_MISSION: 1
+      JACKAL_VLM_PLANNER_MIN_INTERVAL_S: 90
+      JACKAL_VLM_PLANNING_MAX_FRONTIERS: 2
+      JACKAL_SEMANTIC_MAP_ENABLED: 1
+      JACKAL_SEMANTIC_MAP_REQUIRE_WARM: 1
+      JACKAL_SEMANTIC_MAP_TIMEOUT_S: 12
+      JACKAL_SEMANTIC_MAP_BUSY_RETRY_S: 30
+      JACKAL_SEMANTIC_MAP_FORCE_TRIGGER_ENABLED: 0
+
+  - id: yolo_gemma_e4b
+    label: YOLO + Gemma E4B
+    perception_mode: local
+    model_profile: yolo_gemma_e4b
+    kg_aware: false
+
+  - id: yolo_gemma_e4b_kg
+    label: YOLO + Gemma E4B + KG planning
+    perception_mode: local
+    model_profile: yolo_gemma_e4b
+    kg_aware: true
+    env:
+      JACKAL_VLM_PLANNING_ENABLED: 1
+
+  - id: siglip_gemma_e2b
+    label: SigLIP + Gemma E2B
+    perception_mode: local
+    model_profile: siglip_gemma_e2b
+    kg_aware: false
+
+  - id: hybrid_gemma_e2b
+    label: YOLO + SigLIP + Gemma E2B
+    perception_mode: local
+    model_profile: hybrid_gemma_e2b
+    kg_aware: false
+
+  - id: hybrid_gemma_e4b
+    label: YOLO + SigLIP + Gemma E4B
+    perception_mode: local
+    model_profile: hybrid_gemma_e4b
+    kg_aware: false
+
+  - id: hybrid_gemma_e4b_kg
+    label: YOLO + SigLIP + Gemma E4B + KG planning
+    perception_mode: local
+    model_profile: hybrid_gemma_e4b
+    kg_aware: true
+    env:
+      JACKAL_VLM_PLANNING_ENABLED: 1
+
+  - id: hybrid_gemma_e2b_kg
+    label: YOLO + SigLIP + Gemma E2B + KG planning
+    perception_mode: local
+    model_profile: hybrid_gemma_e2b
+    kg_aware: true
+    env:
+      JACKAL_VLM_PLANNING_ENABLED: 1

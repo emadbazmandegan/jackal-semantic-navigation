@@ -1,0 +1,28 @@
+profile: yolo_gemma_e2b
+engines:
+  yolo:
+    enabled: true
+  color_blob:
+    enabled: true
+    min_area_ratio: 0.0006
+    crop_padding: 0.22
+    min_padding_px: 20
+    max_components: 3
+    require_object_shape: true
+  siglip:
+    enabled: false
+  clip:
+    enabled: false
+  gemma4:
+    enabled: true
+    model: gemma-4-E2B
+    hf_model_id: google/gemma-4-E2B-it
+    torch_dtype: bfloat16
+    quantization: null
+    max_new_tokens: 96
+    max_candidates_per_scan: 2
+confirmation:
+  require_vlm_verification: true
+  min_detector_score: 0.35
+  min_vlm_confidence: 0.75
+  min_fused_confidence: 0.80

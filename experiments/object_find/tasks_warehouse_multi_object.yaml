@@ -1,0 +1,101 @@
+tasks:
+  - id: warehouse_cross_aisle_red_backpack_multi_seed_20260525
+    transcript: find my red backpack
+    target_text: red backpack
+    expected_result: found
+    expected_object_id: object_red_backpack_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260525
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_stop_sign_multi_seed_20260526
+    transcript: find the stop sign
+    target_text: stop sign
+    expected_result: found
+    expected_object_id: object_stop_sign_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260526
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_blue_suitcase_multi_seed_20260527
+    transcript: find the blue suitcase
+    target_text: blue suitcase
+    expected_result: found
+    expected_object_id: object_blue_suitcase_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260527
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_water_bottle_multi_seed_20260528
+    transcript: find the water bottle
+    target_text: water bottle
+    expected_result: found
+    expected_object_id: object_water_bottle_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260528
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_white_cup_multi_seed_20260529
+    transcript: find the white cup
+    target_text: white cup
+    expected_result: found
+    expected_object_id: object_white_cup_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260529
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_potted_plant_multi_seed_20260530
+    transcript: find the potted plant
+    target_text: potted plant
+    expected_result: found
+    expected_object_id: object_potted_plant_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260530
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_open_laptop_multi_seed_20260531
+    transcript: find the open laptop
+    target_text: open laptop
+    expected_result: found
+    expected_object_id: object_laptop_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260531
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+
+  - id: warehouse_cross_aisle_yellow_hard_hat_open_vocab_seed_20260601
+    transcript: find the yellow hard hat
+    target_text: yellow hard hat
+    expected_result: found
+    expected_object_id: object_yellow_hard_hat_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260601
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    recognition: vlm_open_vocab
+
+  - id: warehouse_cross_aisle_orange_traffic_cone_open_vocab_seed_20260602
+    transcript: find the orange traffic cone
+    target_text: orange traffic cone
+    expected_result: found
+    expected_object_id: object_orange_traffic_cone_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260602
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    recognition: vlm_open_vocab

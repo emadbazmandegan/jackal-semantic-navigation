@@ -1,0 +1,17 @@
+profile: color_blob_sanity
+engines:
+  yolo:
+    enabled: false
+  color_blob:
+    enabled: true
+    min_area_ratio: 0.002
+  siglip:
+    enabled: false
+  clip:
+    enabled: false
+  gemma4:
+    enabled: false
+confirmation:
+  require_vlm_verification: false
+  min_detector_score: 0.25
+  min_fused_confidence: 0.30

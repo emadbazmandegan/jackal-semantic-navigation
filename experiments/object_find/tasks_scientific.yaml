@@ -1,0 +1,91 @@
+tasks:
+  # YOLO-friendly positive controls.
+  - id: sci_warehouse_red_backpack_seed_20260701
+    transcript: find my red backpack
+    target_text: red backpack
+    expected_result: found
+    expected_object_id: object_red_backpack_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260701
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    benchmark_role: yolo_known_positive
+
+  - id: sci_warehouse_stop_sign_seed_20260702
+    transcript: find the stop sign
+    target_text: stop sign
+    expected_result: found
+    expected_object_id: object_stop_sign_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260702
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    benchmark_role: yolo_known_positive
+
+  - id: sci_warehouse_open_laptop_seed_20260703
+    transcript: find the open laptop
+    target_text: open laptop
+    expected_result: found
+    expected_object_id: object_laptop_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260703
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    benchmark_role: yolo_known_positive
+
+  # Open-vocabulary positive controls.
+  - id: sci_warehouse_yellow_hard_hat_seed_20260704
+    transcript: find the yellow hard hat
+    target_text: yellow hard hat
+    expected_result: found
+    expected_object_id: object_yellow_hard_hat_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260704
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    recognition: vlm_open_vocab
+    benchmark_role: open_vocab_positive
+
+  - id: sci_warehouse_orange_traffic_cone_seed_20260705
+    transcript: find the orange traffic cone
+    target_text: orange traffic cone
+    expected_result: found
+    expected_object_id: object_orange_traffic_cone_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260705
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    recognition: vlm_open_vocab
+    benchmark_role: open_vocab_positive
+
+  # Negative controls. The scene reset spawns a replacement catalog object,
+  # but the robot is asked to find an absent object. Ground truth remains
+  # evaluation-only and must not be exposed to planner/perception code.
+  - id: sci_warehouse_absent_purple_umbrella_seed_20260706
+    transcript: find the purple umbrella
+    target_text: purple umbrella
+    expected_result: not_found
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    scenario_target_label: blue suitcase
+    seed: 20260706
+    min_robot_target_distance_m: 8.0
+    target_place: absent
+    benchmark_role: absent_negative_control
+
+  - id: sci_warehouse_absent_green_toolbox_seed_20260707
+    transcript: find the green toolbox
+    target_text: green toolbox
+    expected_result: not_found
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    scenario_target_label: potted plant
+    seed: 20260707
+    min_robot_target_distance_m: 8.0
+    target_place: absent
+    benchmark_role: absent_negative_control

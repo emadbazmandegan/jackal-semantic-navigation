@@ -1,0 +1,63 @@
+tasks:
+  - id: warehouse_cross_aisle_red_backpack_seed_20260519
+    transcript: find my red backpack
+    target_text: red backpack
+    expected_result: found
+    expected_object_id: object_red_backpack_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260519
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    distractors:
+      - black backpack
+      - stop sign
+      - blue suitcase
+      - water bottle
+      - white cup
+      - potted plant
+      - open laptop
+      - yellow hard hat
+      - orange traffic cone
+
+  - id: warehouse_cross_aisle_red_backpack_seed_20260520
+    transcript: find the red backpack
+    target_text: red backpack
+    expected_result: found
+    expected_object_id: object_red_backpack_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260520
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    distractors:
+      - black backpack
+      - stop sign
+      - blue suitcase
+      - water bottle
+      - white cup
+      - potted plant
+      - open laptop
+      - yellow hard hat
+      - orange traffic cone
+
+  - id: warehouse_cross_aisle_red_backpack_seed_20260521
+    transcript: locate the red backpack
+    target_text: red backpack
+    expected_result: found
+    expected_object_id: object_red_backpack_001
+    environment: clearpath_warehouse
+    scenario_reset: cross_aisle
+    seed: 20260521
+    min_robot_target_distance_m: 8.0
+    target_place: other_aisle
+    distractors:
+      - black backpack
+      - stop sign
+      - blue suitcase
+      - water bottle
+      - white cup
+      - potted plant
+      - open laptop
+      - yellow hard hat
+      - orange traffic cone
